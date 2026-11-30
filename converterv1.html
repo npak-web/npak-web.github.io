@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Онлайн-конвертер — NPAK (.zip ↔ .npak)</title>
+    <title>Онлайн-конвертер — NPAK (.zip ↔ .npak) v1.x.x</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.2/jszip.js"></script>
     <style>
       :root {
@@ -245,7 +245,7 @@
     <header>
       <div class="header-container">
         <a href="./index.html" class="logo"
-          >NPAK Online Converter <span>(.zip ↔ .npak)</span></a
+          >NPAK Online Converter <span>(.zip ↔ .npak)</span> v1.x.x</a
         >
         <a href="./index.html" class="back-link">← Назад на главную</a>
       </div>
@@ -258,7 +258,14 @@
           Мгновенная конвертация <b>.zip → .npak</b> и <b>.npak → .zip</b> прямо
           в браузере
         </p>
-
+        <h6>
+          <span style="color: red"
+            >Внимание! Данный конвертер под версию 1.x.x! Если вы упаковывали на
+            2.0.0 то ваш код сломается! В 2.x.x изменили базу данных символов!
+            Для 2.x.x перейдите сюда -
+            <a href="./converterv2.html">v2.x.x</a></span
+          >
+        </h6>
         <div class="drop-zone" id="dropZone">
           <svg
             class="upload-icon"
@@ -310,8 +317,8 @@
     <footer>© 2026 NPAK</footer>
 
     <script type="module">
-      import { packTargets } from "./pack.js";
-      import { unpackArchive } from "./unpack.js";
+      import { packTargets } from "./pack_v1.js";
+      import { unpackArchive } from "./unpack_v1.js";
 
       const dropZone = document.getElementById("dropZone");
       const fileInput = document.getElementById("fileInput");
@@ -406,8 +413,13 @@
             throw new Error("Поддерживаются только файлы .zip и .npak");
           }
         } catch (err) {
-          statusText.className = "status error";
-          statusText.textContent = `Ошибка: ${err.message}`;
+          if (err.message == "Encrypted zip are not supported") {
+            statusText.className = "status error";
+            statusText.textContent = `Ошибка! Извините но зашифрованный zip не поддерживается`;
+          } else {
+            statusText.className = "status error";
+            statusText.textContent = `Ошибка: ${err.message}`;
+          }
         }
       }
     </script>

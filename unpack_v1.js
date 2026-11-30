@@ -1,5 +1,5 @@
 // unpack.js
-import { REV_NIBBLE_MAP, codeToChar } from "./npak-codes.js";
+import { REV_NIBBLE_MAP, codeToChar } from "./npak-codes_v1.js";
 
 const textEncoder = new TextEncoder();
 const fallbackDecoder = new TextDecoder("utf-8", { fatal: false });

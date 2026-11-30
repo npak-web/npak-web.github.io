@@ -1,5 +1,5 @@
 // pack.js
-import { NIBBLE_MAP, charToCode } from "./npak-codes.js";
+import { NIBBLE_MAP, charToCode } from "./npak-codes_v1.js";
 
 const textDecoder = new TextDecoder("utf-8", { fatal: true });
 
